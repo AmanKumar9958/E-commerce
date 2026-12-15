@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 const optimizeCloudinaryUrl = (url, width) => {
   if (typeof url !== "string" || !url.includes("res.cloudinary.com"))
@@ -39,23 +39,46 @@ const LazyImage = React.forwardRef(
       wrapperClassName,
       onClick,
       width,
+      loading = "eager",
       ...props
     },
     ref,
   ) => {
     const [isLoaded, setIsLoaded] = useState(false);
     const [hasError, setHasError] = useState(false);
+    const internalImgRef = useRef(null);
+
+    const setRefs = (node) => {
+      internalImgRef.current = node;
+      if (typeof ref === "function") {
+        ref(node);
+      } else if (ref) {
+        ref.current = node;
+      }
+    };
 
     const optimizedSrc = optimizeCloudinaryUrl(src, width);
 
-    React.useEffect(() => {
+    useEffect(() => {
+      if (!optimizedSrc) {
+        setHasError(true);
+        setIsLoaded(true);
+        return;
+      }
+
+      const img = internalImgRef.current;
+      if (img && img.complete) {
+        setHasError(img.naturalWidth === 0);
+        setIsLoaded(true);
+        return;
+      }
+
       setIsLoaded(false);
       setHasError(false);
     }, [optimizedSrc]);
 
     return (
       <div
-        ref={ref}
         className={`relative overflow-hidden ${!isLoaded ? "bg-neutral-100" : ""} ${wrapperClassName || ""}`}
         onClick={onClick}
       >
@@ -75,23 +98,29 @@ const LazyImage = React.forwardRef(
             </div>
           </div>
         )}
-        <img
-          key={optimizedSrc}
-          src={optimizedSrc}
-          alt={alt}
-          draggable={false}
-          decoding="async"
-          className={`${className} transition-all duration-700 ease-out ${
-            isLoaded ? "opacity-100 scale-100 blur-0" : "opacity-0 scale-105 blur-sm"
-          }`}
-          onLoad={() => setIsLoaded(true)}
-          onError={() => {
-            setHasError(true);
-            setIsLoaded(true);
-          }}
-          loading="lazy"
-          {...props}
-        />
+        {optimizedSrc && (
+          <img
+            ref={setRefs}
+            key={optimizedSrc}
+            src={optimizedSrc}
+            alt={alt}
+            draggable={false}
+            decoding="async"
+            className={`${className} transition-all duration-700 ease-out ${
+              isLoaded ? "opacity-100 scale-100 blur-0" : "opacity-0 scale-105 blur-sm"
+            }`}
+            onLoad={() => {
+              setHasError(false);
+              setIsLoaded(true);
+            }}
+            onError={() => {
+              setHasError(true);
+              setIsLoaded(true);
+            }}
+            loading={loading}
+            {...props}
+          />
+        )}
       </div>
     );
   },
