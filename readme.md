@@ -1,6 +1,6 @@
-# DHClothing – Full‑Stack E‑Commerce Platform
+# MyBazaarSite – Full‑Stack E‑Commerce Platform
 
-DHClothing is a production‑ready MERN (MongoDB, Express, React, Node) application consisting of:
+MyBazaarSite is a production‑ready MERN (MongoDB, Express, React, Node) application consisting of:
 
 * Customer storefront (`frontend/`)
 * Administrative dashboard (`admin/`)
