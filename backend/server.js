@@ -18,28 +18,33 @@ connectCloudinary()
 // middlewares
 app.use(express.json())
 
-// --- CORRECTED CORS CONFIGURATION ---
-// List of frontend URLs allowed to access the API. Include both http and https
-// variants and localhost for local testing. If you use a different domain set
-// VITE_BACKEND_URL or adjust this list accordingly.
+// --- CORS CONFIGURATION ---
+// Set CORS_ORIGINS in .env / Render (comma-separated, e.g. https://store.com,https://admin.store.com, or *).
+const envOrigins = (process.env.CORS_ORIGINS || '')
+    .split(',')
+    .map(origin => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
+const allowAllOrigins = envOrigins.includes('*');
+
 const allowedOrigins = [
-    'http://dhclothing.in',
-    'https://dhclothing.in',
-    'http://www.dhclothing.in',
-    'https://www.dhclothing.in',
-    'http://admin.dhclothing.in',
-    'https://admin.dhclothing.in',
+    ...envOrigins,
+    process.env.FRONTEND_URL,
+    process.env.ADMIN_URL,
     'http://localhost:5173',
     'http://localhost:5174',
     'http://localhost:3000',
     'http://localhost:4000'
-];
+]
+    .filter(Boolean)
+    .map(origin => origin.trim().replace(/\/+$/, ''));
 
 const corsOptions = {
     origin: function (origin, callback) {
         // Allow requests with no origin (like mobile apps or curl requests)
-        if (!origin) return callback(null, true);
-        if (allowedOrigins.indexOf(origin) === -1) {
+        if (!origin || allowAllOrigins) return callback(null, true);
+        const normalizedOrigin = origin.replace(/\/+$/, '');
+        if (!allowedOrigins.includes(normalizedOrigin)) {
             const msg = 'The CORS policy for this site does not allow access from the specified Origin.';
             return callback(new Error(msg), false);
         }
