@@ -28,7 +28,7 @@ const About = () => {
                             <LazyImage 
                                 className='w-full h-full object-cover transition-transform duration-1000 hover:scale-105' 
                                 src={assets.about_img} 
-                                alt="About DH Clothing" 
+                                alt="About Weavro" 
                                 skeletonClass="w-full h-full"
                             />
                         </div>
@@ -38,7 +38,7 @@ const About = () => {
                         <div>
                             <h2 className='font-display text-3xl font-medium text-brand-black mb-6'>The Genesis</h2>
                             <p className='mb-4'>
-                                DH Clothing was born out of a passion for innovation and a desire to revolutionize the way people shop for modern fashion. Our journey began with a simple idea: to provide a platform where customers can easily discover, explore, and purchase premium apparel without the luxury markup.
+                                Weavro was born out of a passion for innovation and a desire to revolutionize the way people shop for modern fashion. Our journey began with a simple idea: to provide a platform where customers can easily discover, explore, and purchase premium apparel without the luxury markup.
                             </p>
                             <p>
                                 Since our inception, we've worked tirelessly to curate a diverse selection of high-quality products that cater to every taste. From everyday essentials to statement pieces, we focus on craftsmanship and enduring style.

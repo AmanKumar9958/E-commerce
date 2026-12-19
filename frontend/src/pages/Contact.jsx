@@ -29,7 +29,7 @@ const Contact = () => {
                   <LazyImage 
                       className='w-full h-full object-cover transition-transform duration-1000 hover:scale-105' 
                       src={assets.contact_img} 
-                      alt="Contact DH Clothing" 
+                      alt="Contact Weavro" 
                       skeletonClass="w-full h-full"
                   />
                 </div>
@@ -56,8 +56,8 @@ const Contact = () => {
                       <h2 className='font-display text-2xl font-semibold text-brand-black'>Get in Touch</h2>
                     </div>
                     <p className='text-neutral-600 text-lg font-light leading-relaxed pl-12'>
-                      <span className='block mb-2'>+91 9315631808</span>
-                      <a href="mailto:dhclothing2025@gmail.com" className='text-brand-black font-medium hover:text-brand-gold transition-colors'>dhclothing2025@gmail.com</a>
+                      <span className='block mb-2'>+91 9156767776</span>
+                      <a href="mailto:weavro@gmail.com" className='text-brand-black font-medium hover:text-brand-gold transition-colors'>weavro@gmail.com</a>
                     </p>
                   </div>
 

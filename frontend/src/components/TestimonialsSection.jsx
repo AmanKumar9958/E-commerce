@@ -12,7 +12,7 @@ const testimonials = [
   {
     name: 'David K.',
     role: 'Verified Buyer',
-    content: "DH Clothing has completely transformed my wardrobe. Their regular fit collections are my go-to for both work and weekends.",
+    content: "Weavro has completely transformed my wardrobe. Their regular fit collections are my go-to for both work and weekends.",
     rating: 5
   },
   {
